@@ -948,3 +948,7 @@ pnpm e2e
 - **총괄개발**: 민시우 - [artiordex@gmail.com](mailto:artiordex@gmail.com)
 - **총괄기획**: 소나무 - [snmaterial13@naver.com](mailto:snmaterial13@naver.com)
 
+
+---
+
+[규칙](AGENTS.md) · [목표](GOAL.md) · [스킬](SKILLS.md) · [로고 원본](assets/brand/connectwon.svg)

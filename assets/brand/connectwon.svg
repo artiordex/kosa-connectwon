@@ -1,0 +1,20 @@
+<!--
+=============================================================================
+파일명: connectwon.svg
+경로: assets/brand/connectwon.svg
+목적: ConnectWon의 기존 오렌지 연결 고리 마크를 64×64 벡터 아이콘으로 정리함
+작성자: AI전략팀
+작성일: 2026-12-20
+수정일: 2026-12-20
+=============================================================================
+-->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
+  <title id="title">ConnectWon</title>
+  <rect width="64" height="64" rx="14" fill="#f96b1c"/>
+  <g transform="rotate(-45 32 32)">
+    <path fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" d="M21 25v-2a9 9 0 0 1 18 0v2"/>
+    <path fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" d="M43 39v2a9 9 0 0 1-18 0v-2"/>
+    <rect x="0" y="29.5" width="26" height="5" fill="#fff"/>
+    <rect x="38" y="29.5" width="26" height="5" fill="#fff"/>
+  </g>
+</svg>
