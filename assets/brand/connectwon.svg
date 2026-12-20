@@ -2,7 +2,7 @@
 =============================================================================
 파일명: connectwon.svg
 경로: assets/brand/connectwon.svg
-목적: ConnectWon의 기존 오렌지 연결 고리 마크를 64×64 벡터 아이콘으로 정리함
+목적: ConnectWon 원본 로고(apps/web/public/images/logo.png)의 오렌지 연결 기호를 64×64 벡터 아이콘으로 재현함
 작성자: AI전략팀
 작성일: 2026-12-20
 수정일: 2026-12-20
@@ -10,11 +10,23 @@
 -->
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="title">
   <title id="title">ConnectWon</title>
-  <rect width="64" height="64" rx="14" fill="#f96b1c"/>
-  <g transform="rotate(-45 32 32)">
-    <path fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" d="M21 25v-2a9 9 0 0 1 18 0v2"/>
-    <path fill="none" stroke="#fff" stroke-width="6.5" stroke-linecap="round" d="M43 39v2a9 9 0 0 1-18 0v-2"/>
-    <rect x="0" y="29.5" width="26" height="5" fill="#fff"/>
-    <rect x="38" y="29.5" width="26" height="5" fill="#fff"/>
+  <defs>
+    <clipPath id="tile">
+      <rect width="64" height="64" rx="14"/>
+    </clipPath>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="#ff6b1c"/>
+  <g clip-path="url(#tile)">
+    <g transform="rotate(-45 32 32)" fill="none" stroke="#fff" stroke-width="7.8" stroke-linecap="round" stroke-linejoin="round">
+      <!-- 상단 연결 고리 (부드러운 둥근 아치) -->
+      <path d="M18 19.5h17a8 8 0 0 1 8 8v0.5"/>
+      <!-- 하단 연결 고리 (180도 대칭) -->
+      <path d="M46 44.5H29a8 8 0 0 1-8-8v-0.5"/>
+    </g>
+    <g transform="rotate(-45 32 32)" fill="#fff">
+      <!-- 대각 절단선 -->
+      <rect x="-12" y="29.5" width="38" height="5"/>
+      <rect x="38" y="29.5" width="38" height="5"/>
+    </g>
   </g>
 </svg>
