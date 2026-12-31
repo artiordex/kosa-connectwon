@@ -1,8 +1,12 @@
-/**
- * Description : metrics.ts - 📌Prometheus 메트릭 노출
- * Author : Shiwoo Min
- * Date : 2025-09-22
- */
+/*
+파일명: metrics.ts
+경로: apps/worker/src/metrics.ts
+목적: 작업자별 Prometheus 등록기와 메트릭 정책을 정의함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+*/
+import { jobMetrics } from './vendor/job-metrics.js';
 import { collectDefaultMetrics, Counter, Gauge, Histogram, Registry } from 'prom-client';
 
 /**
@@ -81,20 +85,9 @@ export const redisConnectionGauge = new Gauge({
 /**
  * @description 작업 시작을 기록
  */
-export function recordJobStart(jobType: string, workerId: string = 'default') {
-  const timer = jobDurationHistogram.startTimer({ job_type: jobType });
-  activeJobsGauge.inc({ worker_id: workerId });
-
-  return (status: 'completed' | 'failed', errorType?: string) => {
-    timer();
-    activeJobsGauge.dec({ worker_id: workerId });
-    jobExecutionCounter.inc({ job_type: jobType, status });
-
-    if (status === 'failed' && errorType) {
-      jobFailureCounter.inc({ job_type: jobType, error_type: errorType });
-    }
-  };
-}
+export const { recordJobStart, getMetrics } = jobMetrics({
+  register, jobDurationHistogram, activeJobsGauge, jobExecutionCounter, jobFailureCounter,
+});
 
 /**
  * @description 큐 크기 업데이트
@@ -108,16 +101,4 @@ export function updateQueueSize(queueName: string, size: number): void {
  */
 export function updateRedisConnectionStatus(connected: boolean): void {
   redisConnectionGauge.set(connected ? 1 : 0);
-}
-
-/**
- * @description 모든 메트릭을 Prometheus 형식으로 반환
- */
-export async function getMetrics(): Promise<string> {
-  try {
-    return await register.metrics();
-  } catch (error) {
-    console.error('Failed to collect metrics:', error);
-    throw new Error('Metrics collection failed');
-  }
 }

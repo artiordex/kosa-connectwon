@@ -66,15 +66,7 @@ export interface DatabaseStack {
 }
 
 // Postgres 접속 문자열(DSN) 생성
-export function toPostgresUrl(c: PostgresConfig): Url {
-  const user = encodeURIComponent(c.user);
-  const pw = encodeURIComponent(c.password);
-  const params: string[] = [];
-  if (c.schema) params.push(`schema=${encodeURIComponent(c.schema)}`);
-  if (c.sslmode) params.push(`sslmode=${encodeURIComponent(c.sslmode)}`);
-  const qp = params.length ? `?${params.join('&')}` : '';
-  return `postgresql://${user}:${pw}@${c.host}:${c.port}/${encodeURIComponent(c.database)}${qp}`;
-}
+export { toPostgresUrl } from './vendor/dsn.js';
 
 // Redis 접속 문자열(DSN) 생성 (ACL/멀티 DB 대응)
 export function toRedisUrl(c: RedisConfig): Url {
@@ -206,20 +198,20 @@ export function toN8nEnv(c: N8nConfig): Record<string, string> {
   // DB 매핑
   if (c.database.type === 'postgres') {
     // URL 한 줄로 연결(간단·안전)
-    env.DB_TYPE = 'postgresdb';
-    env.DB_POSTGRESDB_CONNECTION_STRING = c.database.url;
+    env['DB_TYPE'] = 'postgresdb';
+    env['DB_POSTGRESDB_CONNECTION_STRING'] = c.database.url;
   } else {
-    env.DB_TYPE = 'sqlite';
-    env.DB_SQLITE_DATABASE = c.database.file;
+    env['DB_TYPE'] = 'sqlite';
+    env['DB_SQLITE_DATABASE'] = c.database.file;
   }
 
   // Queue 매핑
   if (c.queue?.type === 'redis') {
-    env.EXECUTIONS_MODE = 'queue';
+    env['EXECUTIONS_MODE'] = 'queue';
     // redis://[user[:pass]@]host:port/db
-    env.QUEUE_BULL_REDIS = c.queue.url;
+    env['QUEUE_BULL_REDIS'] = c.queue.url;
   } else if (c.queue?.type === 'memory') {
-    env.EXECUTIONS_MODE = 'regular';
+    env['EXECUTIONS_MODE'] = 'regular';
   }
 
   return env;

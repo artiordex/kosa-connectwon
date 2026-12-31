@@ -4,7 +4,7 @@
  * Date : 2025-09-26
  */
 import { Injectable } from '@nestjs/common';
-import { OpenAIAdapter } from '../adapters/openai.adapter.js';
+import { OpenAIAdapter, type OpenAIChatInput } from '../adapters/openai.adapter.js';
 import type { AIChatInput, AIChatResult } from '../server-types.js';
 import { AnthropicAdapter } from '../adapters/anthropic.adapter.js';
 import { HuggingFaceAdapter } from '../adapters/huggingface.adapter.js';
@@ -18,7 +18,7 @@ export class AiService {
   constructor() {
     this.openai = new OpenAIAdapter({
       apiKey: process.env['OPENAI_API_KEY']!,
-      defaultModel: 'gpt-4o-mini',
+      defaultModel: process.env['OPENAI_MODEL']?.trim() || 'gpt-4o-mini',
     });
 
     this.anthropic = new AnthropicAdapter({
@@ -32,7 +32,7 @@ export class AiService {
     });
   }
 
-  async chatWithOpenAI(input: AIChatInput): Promise<AIChatResult> {
+  async chatWithOpenAI(input: OpenAIChatInput): Promise<AIChatResult> {
     return this.openai.chat(input);
   }
 

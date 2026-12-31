@@ -55,16 +55,7 @@ export type CursorPaginationResponse = z.infer<typeof CursorPaginationResponseSc
  * @template T 아이템 배열의 타입
  * @returns 성공 상태, 아이템 배열, 페이지네이션, 메시지, 타임스탬프 포함
  */
-export const CursorPaginatedResponseSchema = <T extends z.ZodTypeAny>(itemSchema: T) =>
-  z.object({
-    success: z.literal(true),
-    data: z.object({
-      items: z.array(itemSchema),
-      pagination: CursorPaginationResponseSchema,
-    }),
-    message: z.string().optional(),
-    timestamp: TimestampSchema,
-  });
+export { CursorPaginatedResponseSchema } from './vendor/pagination.js';
 
 /**
  * @description 커서 기반 페이지네이션 응답 타입 (TypeScript)
