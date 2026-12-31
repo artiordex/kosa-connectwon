@@ -1,20 +1,10 @@
-/**
- * Description : useBoolean.ts - 📌 boolean 상태 토글 훅
- * Author : Shiwoo Min
- * Date : 2025-09-09
- */
+/*
+파일명: useBoolean.ts
+경로: packages/ui/src/hooks/useBoolean.ts
+목적: 독립 배포용 Toolkit UI 구현을 기존 진입점으로 노출함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+*/
 "use client";
-
-import { useCallback, useState } from 'react';
-import type { UseBooleanActions } from '../ui-types.js';
-
-// boolean 상태 토글 훅
-export function useBoolean(initial = false): [boolean, UseBooleanActions] {
-  const [value, setValue] = useState<boolean>(initial);
-  const set = useCallback((v: boolean) => setValue(v), []);
-  const on = useCallback(() => setValue(true), []);
-  const off = useCallback(() => setValue(false), []);
-  const toggle = useCallback(() => setValue(v => !v), []);
-
-  return [value, { set, on, off, toggle }];
-}
+export * from '../vendor/toolkit-react/useBoolean.js';

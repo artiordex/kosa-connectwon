@@ -1,3 +1,12 @@
+/*
+파일명: security-demo.ts
+경로: apps/web/src/lib/security-demo.ts
+목적: 제품별 로그인 이력 데모를 관리함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+*/
+import { parseBrowser } from './vendor/browser-store';
 import { load, save, STORAGE_KEYS } from './security-store';
 
 export type LoginRow = {
@@ -15,15 +24,6 @@ const useSessionOnly = true; // 세션 유지면 true, 브라우저 영구면 fa
 
 const nowStamp = () =>
   new Date().toLocaleString(undefined, { hour12: false });
-
-const parseBrowser = () => {
-  const ua = typeof navigator !== 'undefined' ? navigator.userAgent : '';
-  if (/Edg\//.test(ua)) return 'Microsoft Edge (Web)';
-  if (/Chrome\//.test(ua)) return 'Chrome (Web)';
-  if (/Safari\//.test(ua) && !/Chrome\//.test(ua)) return 'Safari (Web)';
-  if (/Firefox\//.test(ua)) return 'Firefox (Web)';
-  return 'Browser (Web)';
-};
 
 const approxLocation = () => '알 수 없음'; // 데모용
 const curDevice = () => {

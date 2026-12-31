@@ -1,0 +1,101 @@
+// Generated from Toolkit packages/react-ts/src/primitives/useThrottle.ts sha256=ce52a7f673597586c5e450209893c8683bb498bf2a552971f16a09a0820c458f
+/*
+파일명: useThrottle.ts
+경로: packages/react-ts/src/primitives/useThrottle.ts
+목적: React 공통 동작과 표시 계약을 제공함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+*/
+"use client";
+
+import { useEffect, useMemo, useRef, useState } from 'react';
+import type { ThrottleOptions } from './ui-types.js';
+
+// 스로틀 값 훅
+export function useThrottle<T>(value: T, delay = 300, opts: ThrottleOptions = {}): T {
+  const { leading = true, trailing = true } = opts;
+  const [throttled, setThrottled] = useState<T>(value);
+  const lastExec = useRef(0);
+  const trailingValue = useRef<T>(value);
+  const timer = useRef<number | null>(null);
+
+  useEffect(() => {
+    const now = Date.now();
+    trailingValue.current = value;
+
+    const invoke = () => {
+      lastExec.current = Date.now();
+      setThrottled(trailingValue.current);
+    };
+
+    const remaining = delay - (now - lastExec.current);
+
+    if (lastExec.current === 0 && leading) {
+      invoke();
+      return;
+    }
+
+    if (remaining <= 0) {
+      if (timer.current) {
+        clearTimeout(timer.current);
+        timer.current = null;
+      }
+      invoke();
+    } else if (trailing) {
+      if (timer.current) clearTimeout(timer.current);
+      timer.current = window.setTimeout(() => {
+        timer.current = null;
+        invoke();
+      }, remaining);
+    }
+  }, [value, delay, leading, trailing]);
+
+  return throttled;
+}
+
+// 스로틀 콜백 훅
+export function useThrottledCallback<T extends (...args: any[]) => any>(
+  fn: T,
+  delay = 300,
+  opts: ThrottleOptions = {},
+): (...args: Parameters<T>) => void {
+  const { leading = true, trailing = true } = opts;
+  const lastExec = useRef(0);
+  const queued = useRef<Parameters<T> | null>(null);
+  const timer = useRef<number | null>(null);
+  const fnRef = useRef(fn);
+  fnRef.current = fn;
+
+  return useMemo(() => {
+    return (...args: Parameters<T>) => {
+      const now = Date.now();
+      const invoke = (a: Parameters<T>) => {
+        lastExec.current = Date.now();
+        fnRef.current(...a);
+      };
+      const remaining = delay - (now - lastExec.current);
+
+      queued.current = args;
+
+      if (lastExec.current === 0 && leading) {
+        invoke(args);
+        return;
+      }
+
+      if (remaining <= 0) {
+        if (timer.current) {
+          clearTimeout(timer.current);
+          timer.current = null;
+        }
+        invoke(queued.current!);
+      } else if (trailing) {
+        if (timer.current) clearTimeout(timer.current);
+        timer.current = window.setTimeout(() => {
+          timer.current = null;
+          if (queued.current) invoke(queued.current);
+        }, remaining);
+      }
+    };
+  }, [delay, leading, trailing]);
+}

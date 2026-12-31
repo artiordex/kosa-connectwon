@@ -1,36 +1,11 @@
-/**
- * Description : useDebounce.ts - 📌 입력/상태값 디바운스 훅
- * Author : Shiwoo Min
- * Date : 2025-09-28
- */
+/*
+파일명: useDebounce.ts
+경로: packages/ui/src/hooks/useDebounce.ts
+목적: 독립 배포용 Toolkit UI 구현을 기존 진입점으로 노출함
+작성자: AI전략팀
+작성일: 2026-12-22
+수정일: 2026-12-22
+*/
 "use client";
-
-import { useEffect, useState } from 'react';
-
-/**
- * @function useDebounce
- * @description
- * 특정 값(value)이 바뀔 때마다 일정 시간(delay) 대기 후 반영하는 디바운스 훅.
- * 입력 필터링, API 호출 최적화 등에 유용.
- * @param value - 디바운스 처리할 원본 값
- * @param delay - 지연 시간(ms), 기본 300ms
- * @returns {T} 디바운스된 값
- */
-export function useDebounce<T>(value: T, delay: number = 300): T {
-  const [debouncedValue, setDebouncedValue] = useState<T>(value);
-
-  useEffect(() => {
-    const handler = setTimeout(() => {
-      setDebouncedValue(value);
-    }, delay);
-
-    // cleanup: 값이 바뀌면 이전 타이머 취소
-    return () => {
-      clearTimeout(handler);
-    };
-  }, [value, delay]);
-
-  return debouncedValue;
-}
-
-export default useDebounce;
+export * from '../vendor/toolkit-react/useDebounce.js';
+export { default } from '../vendor/toolkit-react/useDebounce.js';
